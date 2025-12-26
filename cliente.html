@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEKÉ - Sistema Interno de Presupuestación</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/cliente.css">
+</head>
+
+<body>
+
+    <!-- PANTALLA DE AUTENTICACIÓN -->
+    <main class="auth" id="auth_screen">
+        <section class="auth__container">
+            <div class="auth__header">
+                <h1 class="auth__title">Presupuesto KEKÉ</h1>
+                <p class="auth__subtitle">Sistema de cotización de eventos</p>
+            </div>
+
+            <div class="auth__tabs">
+                <button class="auth__tab auth__tab_active" id="tab_login">Iniciar Sesión</button>
+                <button class="auth__tab" id="tab_register">Crear Cuenta</button>
+            </div>
+
+            <!-- FORMULARIO DE LOGIN -->
+            <form class="auth__form" id="form_login">
+                <div class="auth__field">
+                    <label class="auth__label">Usuario</label>
+                    <input type="text" class="auth__input" id="login_usuario" placeholder="Ingresa tu usuario" required>
+                </div>
+                <div class="auth__field">
+                    <label class="auth__label">Contraseña</label>
+                    <input type="password" class="auth__input" id="login_password" placeholder="Ingresa tu contraseña"
+                        required>
+                </div>
+                <button type="submit" class="auth__button auth__button_primary">Iniciar Sesión</button>
+                <div class="auth__error" id="login_error"></div>
+            </form>
+
+            <!-- FORMULARIO DE REGISTRO -->
+            <form class="auth__form auth__form_hidden" id="form_register">
+                <div class="auth__field">
+                    <label class="auth__label">Nombre Completo</label>
+                    <input type="text" class="auth__input" id="register_nombre" placeholder="Ej: María González"
+                        required>
+                </div>
+                <div class="auth__field">
+                    <label class="auth__label">Usuario</label>
+                    <input type="text" class="auth__input" id="register_usuario"
+                        placeholder="Elige un nombre de usuario" required>
+                </div>
+                <div class="auth__field">
+                    <label class="auth__label">Contraseña</label>
+                    <input type="password" class="auth__input" id="register_password" placeholder="Crea una contraseña"
+                        required>
+                </div>
+                <button type="submit" class="auth__button auth__button_primary">Crear Cuenta</button>
+                <div class="auth__error" id="register_error"></div>
+            </form>
+        </section>
+    </main>
+
+    <!-- APLICACIÓN PRINCIPAL (FORMULARIO DE PRESUPUESTO) -->
+    <div class="app" id="app_screen" style="display: none;">
+
+        <main class="app_wrapper">
+            <!-- SECCION CONFIGURACION (Panel izquierdo con scroll independiente) -->
+            <section class="config_panel">
+                <header class="header_main">
+                    <div class="header_main_content">
+                        <h1 class="header_title">Presupuesto KEKÉ</h1>
+                        <div class="header_user">
+                            <span class="header_user_greeting" id="user_greeting">Hola, Usuario</span>
+                            <button class="header_user_logout" id="btn_logout">Cerrar sesión</button>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- TEMPORIZADOR DE CUENTA REGRESIVA -->
+                <div class="countdown" id="countdown_container" style="display: none;">
+                    <p class="countdown__text">Este presupuesto finaliza en:</p>
+                    <div class="countdown__timer">
+                        <div class="countdown__box">
+                            <span class="countdown__label">días</span>
+                            <span class="countdown__value" id="countdown_days">00</span>
+                        </div>
+                        <div class="countdown__box">
+                            <span class="countdown__label">horas</span>
+                            <span class="countdown__value" id="countdown_hours">00</span>
+                        </div>
+                        <div class="countdown__box">
+                            <span class="countdown__label">minutos</span>
+                            <span class="countdown__value" id="countdown_minutes">00</span>
+                        </div>
+                        <div class="countdown__box">
+                            <span class="countdown__label">segundos</span>
+                            <span class="countdown__value" id="countdown_seconds">00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DATOS DEL CLIENTE -->
+                <article class="section_group" id="sec_client_data">
+                    <div class="input_grid">
+                        <div class="field_box">
+                            <label class="field_label">Número de Teléfono</label>
+                            <p style="font-size: 0.7rem; color: #666666; margin-bottom: 0.5rem;">Es importante que
+                                pongas tu número real para que podamos ponernos en contacto, sin 0 ni 15</p>
+                            <input type="tel" id="input_client_phone" class="input_text" placeholder="Ej: 3815411429"
+                                required>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PASO 1: CONTEXTO -->
+                <article class="section_group" id="sec_step_1">
+                    <header class="section_header">
+                        <span class="section_number">1</span>
+                        <h2 class="section_title">Contexto del Evento</h2>
+                    </header>
+                    <div class="input_grid">
+                        <div class="field_box">
+                            <label class="field_label">Tipo de Evento</label>
+                            <select id="input_tipo" class="input_select">
+                                <option value="">Seleccionar...</option>
+                                <option value="casamiento">Casamiento</option>
+                                <option value="quince">Fiesta de Quince</option>
+                                <option value="18">Fiesta de 18</option>
+                                <option value="egresado">Egresado</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+
+                        <div id="wrapper_otro" class="otro_wrapper">
+                            <div class="field_box">
+                                <label class="field_label">Especificar Evento</label>
+                                <input type="text" id="input_otro_texto" class="input_text"
+                                    placeholder="Nombre del evento...">
+                                <div class="otro_actions">
+                                    <button type="button" class="btn_mini btn_mini_ok" id="btn_otro_ok">Aceptar</button>
+                                    <button type="button" class="btn_mini btn_mini_cancel"
+                                        id="btn_otro_cancel">Cancelar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="field_box">
+                            <label class="field_label">Cantidad de Invitados</label>
+                            <input type="number" id="input_invitados" class="input_text" placeholder="Ej: 150">
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PASO 2: INCLUIDO -->
+                <article class="section_group section_group_locked" id="sec_step_2">
+                    <header class="section_header">
+                        <span class="section_number">2</span>
+                        <h2 class="section_title">Servicio Base Incluido</h2>
+                    </header>
+                    <div class="included_block">
+                        <p style="font-size: 0.85rem; margin-bottom: 1rem; font-weight: 600;">Propuesta estándar:</p>
+                        <ul class="included_list">
+                            <li class="included_item">Recepción Completa</li>
+                            <li class="included_item">Mesa Dulce Artesanal</li>
+                            <li class="included_item">Fin de Fiesta</li>
+                            <li class="included_item">Personal de Cocina</li>
+                            <li class="included_item">Vajilla y Mantelería</li>
+                            <li class="included_item">Seguridad Privada</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- PASO 3: SERVICIOS FIJOS -->
+                <article class="section_group section_group_locked" id="sec_step_3">
+                    <header class="section_header">
+                        <span class="section_number">3</span>
+                        <h2 class="section_title">Servicios Fijos por Evento</h2>
+                    </header>
+                    <div class="included_block">
+                        <div class="summary_item"><span>Alquiler del Salón</span><span
+                                class="summary_item_val">$700.000</span></div>
+                        <div class="summary_item"><span>Iluminación</span><span class="summary_item_val">$700.000</span>
+                        </div>
+                        <div class="summary_item"><span>Grupo Electrógeno</span><span
+                                class="summary_item_val">$600.000</span></div>
+                    </div>
+                </article>
+
+                <!-- PASO 4: ISLAS -->
+                <article class="section_group section_group_locked" id="sec_step_4">
+                    <header class="section_header">
+                        <span class="section_number">4</span>
+                        <h2 class="section_title">Selección de Islas (Mín. 2)</h2>
+                    </header>
+                    <div class="options_grid" id="container_islas">
+                        <label class="option_card">
+                            <input type="checkbox" name="isla" value="clasica" data-price="180000">
+                            <div class="option_info">
+                                <span class="option_name">Isla Clásica</span>
+                                <span class="option_price">$180.000</span>
+                            </div>
+                        </label>
+                        <label class="option_card">
+                            <input type="checkbox" name="isla" value="intermedia" data-price="220000">
+                            <div class="option_info">
+                                <span class="option_name">Isla Intermedia</span>
+                                <span class="option_price">$220.000</span>
+                            </div>
+                        </label>
+                        <label class="option_card option_card_premium">
+                            <input type="checkbox" name="isla" value="premium" data-price="260000">
+                            <div class="option_info">
+                                <span class="option_name">Isla Premium</span>
+                                <span class="option_price">$260.000</span>
+                            </div>
+                        </label>
+                        <label class="option_card option_card_premium">
+                            <input type="checkbox" name="isla" value="criolla" data-price="260000">
+                            <div class="option_info">
+                                <span class="option_name">Isla Criolla</span>
+                                <span class="option_price">$260.000</span>
+                            </div>
+                        </label>
+                        <label class="option_card option_card_premium">
+                            <input type="checkbox" name="isla" value="arabe" data-price="260000">
+                            <div class="option_info">
+                                <span class="option_name">Isla Árabe</span>
+                                <span class="option_price">$260.000</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div id="isla_status" class="status_msg status_msg_warning">Seleccione al menos 2 islas.</div>
+                </article>
+
+                <!-- PASO 5: UPGRADES PLATO -->
+                <article class="section_group section_group_locked" id="sec_step_5">
+                    <header class="section_header">
+                        <span class="section_number">5</span>
+                        <h2 class="section_title">Mejoras de Plato Principal</h2>
+                    </header>
+                    <div class="options_grid">
+                        <label class="option_card option_card_active">
+                            <input type="radio" name="plato" value="estandar" data-price="0" checked>
+                            <div class="option_info">
+                                <span class="option_name">Menú Estándar</span>
+                                <span class="option_price">Incluido</span>
+                            </div>
+                        </label>
+                        <label class="option_card">
+                            <input type="radio" name="plato" value="pollo_v" data-price="2000">
+                            <div class="option_info">
+                                <span class="option_name">Pollo con verduras</span>
+                                <span class="option_price">+$2.000 p/p</span>
+                            </div>
+                        </label>
+                        <label class="option_card">
+                            <input type="radio" name="plato" value="pollo_e" data-price="2500">
+                            <div class="option_info">
+                                <span class="option_name">Pollo Especial</span>
+                                <span class="option_price">+$2.500 p/p</span>
+                            </div>
+                        </label>
+                        <label class="option_card">
+                            <input type="radio" name="plato" value="carne" data-price="14000">
+                            <div class="option_info">
+                                <span class="option_name">Carne (Upgrade)</span>
+                                <span class="option_price">+$14.000 p/p</span>
+                            </div>
+                        </label>
+                    </div>
+                </article>
+
+                <!-- PASO 6: BEBIDAS -->
+                <article class="section_group section_group_locked" id="sec_step_6">
+                    <header class="section_header">
+                        <span class="section_number">6</span>
+                        <h2 class="section_title">Bebidas y Barras</h2>
+                    </header>
+                    <div class="options_grid">
+                        <label class="option_card">
+                            <input type="checkbox" name="bebida" value="vino" data-price="5000">
+                            <div class="option_info">
+                                <span class="option_name">Vino Libre</span>
+                                <span class="option_price">$5.000 p/p</span>
+                            </div>
+                        </label>
+                        <label class="option_card">
+                            <input type="checkbox" name="bebida" value="cerveza" data-price="5000">
+                            <div class="option_info">
+                                <span class="option_name">Cerveza Libre</span>
+                                <span class="option_price">$5.000 p/p</span>
+                            </div>
+                        </label>
+                        <label class="option_card">
+                            <input type="checkbox" name="bebida" value="barra_alc" data-price="5500">
+                            <div class="option_info">
+                                <span class="option_name">Barra con Alcohol</span>
+                                <span class="option_price">$5.500 p/p</span>
+                            </div>
+                        </label>
+                        <label class="option_card" id="card_barra_sin">
+                            <input type="checkbox" name="bebida" value="barra_sin" data-price="2500">
+                            <div class="option_info">
+                                <span class="option_name">Barra sin Alcohol</span>
+                                <span class="option_price">$2.500 p/p</span>
+                            </div>
+                        </label>
+                    </div>
+                </article>
+
+                <!-- PASO 7: REFUERZOS AUTOMATICOS -->
+                <article class="section_group section_group_locked" id="sec_step_7">
+                    <header class="section_header">
+                        <span class="section_number">7</span>
+                        <h2 class="section_title">Refuerzos Operativos</h2>
+                    </header>
+                    <div id="msg_refuerzos_vacio" style="font-size:0.85rem; color:var(--color_text_muted);">No se
+                        requieren
+                        refuerzos para este volumen.</div>
+                    <div id="msg_refuerzos_active" class="status_msg status_msg_info" style="display:none;">
+                        <p><strong>Atención:</strong> Personal adicional integrado automáticamente por volumen de
+                            invitados.
+                        </p>
+                    </div>
+                </article>
+            </section>
+
+            <!-- COLUMNA DERECHA: RESUMEN (Panel derecho con scroll independiente y flujo normal) -->
+            <section class="summary_panel" id="summary_panel">
+                <header class="summary_header" id="summary_display_box" style="opacity: 0.3;">
+                    <div class="summary_total_label">Total Estimado</div>
+                    <div class="summary_total_value" id="display_total">$ -</div>
+                    <div style="font-size:0.75rem; margin-top:0.5rem; opacity:0.8;" id="display_label_total">Complete
+                        los
+                        datos requeridos</div>
+                </header>
+
+                <div class="summary_content">
+                    <div class="summary_block">
+                        <h3 class="summary_block_title">Base</h3>
+                        <div class="summary_item"><span>Tarjeta (<span id="sum_pax">0</span> pax)</span><span
+                                class="summary_item_val" id="sum_base_val">$0</span></div>
+                        <div class="summary_item"><span>Multiplicador por volumen</span><span class="summary_item_val"
+                                id="sum_coeff">1.00</span></div>
+                    </div>
+
+                    <div class="summary_block">
+                        <h3 class="summary_block_title">Elecciones y Extras</h3>
+                        <div id="sum_details_list"></div>
+                    </div>
+
+                    <div class="summary_block"
+                        style="border-top: 1px solid var(--color_border); padding-top: 1.5rem; margin-top: 2rem;">
+                        <div class="summary_item" style="margin-bottom: 0;">
+                            <span style="font-weight:700">Inversión promedio por Persona</span>
+                            <span class="summary_item_val" id="sum_per_pax"
+                                style="color:var(--color_success); font-size:1.1rem;">$0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="summary_footer">
+                    <button class="btn_action btn_secondary btn_secondary_guardar" id="btn_save">Guardar</button>
+
+                </footer>
+            </section>
+        </main>
+
+        <!-- LIGHTBOX DE ÉXITO -->
+        <div class="success-lightbox" id="successLightbox">
+            <div class="success-lightbox__backdrop"></div>
+            <div class="success-lightbox__modal">
+                <div class="success-lightbox__icon">✓</div>
+                <h2 class="success-lightbox__title">¡Presupuesto enviado!</h2>
+                <p class="success-lightbox__message">Hemos recibido tu presupuesto exitosamente</p>
+                <button class="success-lightbox__btn" id="successBtn">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    </div> <!-- Cierre de app_screen -->
+
+    <!-- jsPDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/indexPDF.js"></script>
+    <script src="js/cliente.js"></script>
+    <script src="js/index.js"></script>
+</body>
+
+</html>

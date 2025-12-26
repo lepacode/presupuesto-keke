@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <h1 class="header__title">Panel de Administración</h1>
+        <div class="header__actions">
+            <button class="header__btn" type="button" onclick="window.location.href='index.html'">Crear
+                presupuesto</button>
+            <button class="header__btn" type="button" onclick="openWhatsAppLightbox()">Enviar
+                presupuesto</button>
+        </div>
+    </header>
+
+    <!-- FILTROS -->
+    <section class="filters">
+        <div class="filters__group">
+            <div class="filters__row">
+                <button class="filters__btn-expired" id="btnExpired" type="button">
+                    Vencidas
+                </button>
+                <select class="filters__select" id="filterMonth">
+                    <option value="">Filtrar por mes</option>
+                    <!-- Opciones generadas dinámicamente -->
+                </select>
+                <select class="filters__select" id="filterYear">
+                    <option value="">Filtrar por año</option>
+                    <!-- Opciones generadas dinámicamente -->
+                </select>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- MAIN -->
+    <main class="main">
+        <section class="clients" id="clientsList">
+            <!-- Las cards se generan con JavaScript -->
+        </section>
+    </main>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox__backdrop" id="lightboxBackdrop"></div>
+        <div class="lightbox__modal">
+            <h2 class="lightbox__title">Confirmar eliminación</h2>
+            <p class="lightbox__message">¿Seguro desea eliminar este cliente?</p>
+            <div class="lightbox__actions">
+                <button class="lightbox__btn cancel" id="cancelBtn" type="button">Cancelar</button>
+                <button class="lightbox__btn confirm" id="confirmBtn" type="button">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">Cliente eliminado correctamente</div>
+
+    <!-- LIGHTBOX WHATSAPP -->
+    <div class="lightbox" id="whatsappLightbox">
+        <div class="lightbox__backdrop" id="whatsappBackdrop"></div>
+        <div class="lightbox__modal">
+            <h2 class="lightbox__title">Enviar formulario por WhatsApp</h2>
+            <p class="lightbox__message">Ingresa el número de teléfono del cliente (sin 0 ni 15):</p>
+            <div class="lightbox__input-group">
+                <input type="tel" class="lightbox__input" id="whatsappNumber" placeholder="Ej: 3815411429"
+                    maxlength="15">
+            </div>
+            <div class="lightbox__actions">
+                <button class="lightbox__btn cancel" id="cancelWhatsAppBtn" type="button">Cancelar</button>
+                <button class="lightbox__btn confirm" id="confirmWhatsAppBtn" type="button">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

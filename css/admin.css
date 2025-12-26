@@ -1,0 +1,672 @@
+  /* === RESET Y BASE === */
+  * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+  }
+
+  body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #1a1a1a;
+      background: #d0dbff;
+      min-height: 100vh;
+  }
+
+  /* === HEADER === */
+  .header {
+      background: #ffffff;
+      padding: 1.5rem 1rem 1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  .header__title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 1.25rem;
+      color: #1a1a1a;
+  }
+
+  .header__actions {
+      display: flex;
+      justify-content: space-around;
+      max-width: 600px;
+      margin: 0 auto;
+      gap: 0.5rem;
+  }
+
+  .header__btn {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      background: #007aff;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      touch-action: manipulation;
+  }
+
+  .header__btn:hover {
+      background: #0051d5;
+  }
+
+  .header__btn:active {
+      transform: scale(0.97);
+  }
+
+  /* === FILTROS === */
+  .filters {
+      background: #ffffff;
+      padding: 1.25rem 1rem;
+      margin-bottom: 1rem;
+  }
+
+  .filters__group {
+      max-width: 750px;
+      margin: 0 auto;
+  }
+
+  .filters__row {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+  }
+
+  .filters__select {
+      flex: 1;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #d1d1d6;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      background: #ffffff;
+      color: #1a1a1a;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+  }
+
+  .filters__select:focus {
+      outline: none;
+      border-color: #007aff;
+  }
+
+  .filters__btn-expired {
+      flex: 1;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #d1d1d6;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      background: #ffffff;
+      color: #1a1a1a;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-weight: 500;
+  }
+
+  .filters__btn-expired:hover {
+      border-color: #007aff;
+      background: #f0f0f5;
+  }
+
+  .filters__btn-expired.is-active {
+      background: #007aff;
+      color: #ffffff;
+      border-color: #007aff;
+  }
+
+  .filters__btn-expired:focus {
+      outline: none;
+      border-color: #007aff;
+  }
+
+
+  /* === CALENDARIO === */
+  .calendar {
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+      padding: 1rem;
+      z-index: 200;
+      display: none;
+      animation: slideDown 0.2s ease;
+  }
+
+  @keyframes slideDown {
+      from {
+          opacity: 0;
+          transform: translateY(-10px);
+      }
+
+      to {
+          opacity: 1;
+          transform: translateY(0);
+      }
+  }
+
+  .calendar.is-open {
+      display: block;
+  }
+
+  .calendar__header {
+      margin-bottom: 1rem;
+  }
+
+  .calendar__year-selector {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+  }
+
+  .calendar__year {
+      width: 90%;
+      padding: 0.65rem 1rem;
+      border: 1px solid #d1d1d6;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fafafa;
+      cursor: pointer;
+      text-align: center;
+  }
+
+  .calendar__year:focus {
+      outline: none;
+      border-color: #007aff;
+  }
+
+  .calendar__month-selector {
+      display: flex;
+      justify-content: center;
+  }
+
+  .calendar__month {
+      width: 90%;
+      padding: 0.65rem 1rem;
+      border: 1px solid #d1d1d6;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fafafa;
+      cursor: pointer;
+      text-align: center;
+  }
+
+  .calendar__month:focus {
+      outline: none;
+      border-color: #007aff;
+  }
+
+  .calendar__weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.25rem;
+      margin-bottom: 0.5rem;
+  }
+
+  .calendar__weekday {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #6e6e73;
+      padding: 0.5rem 0;
+  }
+
+  .calendar__days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.25rem;
+  }
+
+  .calendar__day {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      touch-action: manipulation;
+  }
+
+  .calendar__day:hover {
+      background: #f0f0f5;
+  }
+
+  .calendar__day.is-today {
+      background: #f0f0f5;
+      font-weight: 600;
+  }
+
+  .calendar__day.is-selected {
+      background: #007aff;
+      color: #ffffff;
+      font-weight: 600;
+  }
+
+  .calendar__day.is-selected:hover {
+      background: #0051d5;
+  }
+
+  .calendar__day.is-other-month {
+      color: #c7c7cc;
+  }
+
+  .calendar__day.is-disabled {
+      color: #e5e5ea;
+      cursor: not-allowed;
+  }
+
+  .calendar__day.is-disabled:hover {
+      background: transparent;
+  }
+
+  .filters__search {
+      position: relative;
+      margin-bottom: 0.75rem;
+  }
+
+  .filters__input {
+      width: 100%;
+      padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+      border: 1px solid #d1d1d6;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fafafa;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .filters__input:focus {
+      outline: none;
+      border-color: #007aff;
+      background: #ffffff;
+  }
+
+  .filters__icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      opacity: 0.5;
+  }
+
+  .filters__reset {
+      display: none;
+      padding: 0.5rem 1rem;
+      background: #f0f0f5;
+      color: #007aff;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+  }
+
+  .filters__reset.is-visible {
+      display: inline-block;
+  }
+
+  .filters__reset:hover {
+      background: #e5e5ea;
+  }
+
+  /* === MAIN === */
+  .main {
+      padding: 1rem;
+      min-height: calc(100vh - 250px);
+  }
+
+  .clients {
+      width: clamp(100px, 90%, 750px);
+      margin: 0 auto;
+  }
+
+  .clients__empty {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #8e8e93;
+      font-size: 0.9rem;
+  }
+
+  /* === CARD === */
+  .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+      animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+      from {
+          opacity: 0;
+          transform: translateY(10px);
+      }
+
+      to {
+          opacity: 1;
+          transform: translateY(0);
+      }
+  }
+
+  .card:hover {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  .card.is-removing {
+      animation: fadeOut 0.3s ease forwards;
+  }
+
+  @keyframes fadeOut {
+      to {
+          opacity: 0;
+          transform: translateY(-10px);
+      }
+  }
+
+  .card__header {
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #f0f0f5;
+  }
+
+  .card__name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 0.25rem;
+  }
+
+  .card__event {
+      font-size: 0.85rem;
+      color: #007aff;
+      font-weight: 500;
+  }
+
+  .card__details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+  }
+
+  .card__detail {
+      display: flex;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #6e6e73;
+  }
+
+  .card__label {
+      font-weight: 500;
+      margin-right: 0.5rem;
+      color: #1a1a1a;
+  }
+
+  .card__expiration {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 0.75rem;
+  }
+
+  .card__expiration--active {
+      background: #d1f4e0;
+      color: #0d7a3f;
+      margin-bottom: 1em;
+  }
+
+  .card__expiration--warning {
+      background: #fff3cd;
+      color: #856404;
+      margin-bottom: 1em;
+  }
+
+  .card__expiration--expired {
+      background: #ffe5e5;
+      color: #c41e3a;
+      margin-bottom: 1em;
+  }
+
+
+  .card__actions {
+      display: flex;
+      gap: 0.75rem;
+  }
+
+  .card__btn {
+      flex: 1;
+      padding: 0.65rem 1rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      touch-action: manipulation;
+  }
+
+  .card__btn.edit {
+      background: #bcd6f7;
+      color: #007aff;
+  }
+
+  .card__btn.edit:hover {
+      background: #e5e5ea;
+  }
+
+  .card__btn.delete {
+      background: #ff3b30;
+      color: #ffffff;
+  }
+
+  .card__btn.delete:hover {
+      background: #d62d23;
+  }
+
+  .card__btn:active {
+      transform: scale(0.97);
+  }
+
+  /* === LIGHTBOX === */
+  .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1000;
+      animation: fadeInBackdrop 0.3s ease;
+  }
+
+  .lightbox.is-visible {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+
+  @keyframes fadeInBackdrop {
+      from {
+          opacity: 0;
+      }
+
+      to {
+          opacity: 1;
+      }
+  }
+
+  .lightbox__backdrop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+  }
+
+  .lightbox__modal {
+      position: relative;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.5rem;
+      max-width: 90%;
+      width: 400px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      animation: scaleIn 0.3s ease;
+  }
+
+  @keyframes scaleIn {
+      from {
+          opacity: 0;
+          transform: scale(0.9);
+      }
+
+      to {
+          opacity: 1;
+          transform: scale(1);
+      }
+  }
+
+  .lightbox__title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 0.75rem;
+      text-align: center;
+  }
+
+  .lightbox__message {
+      font-size: 0.9rem;
+      color: #6e6e73;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+  }
+
+  .lightbox__input-group {
+      margin-bottom: 1.5rem;
+  }
+
+  .lightbox__input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #d1d1d6;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fafafa;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .lightbox__input:focus {
+      outline: none;
+      border-color: #007aff;
+      background: #ffffff;
+  }
+
+  .lightbox__actions {
+      display: flex;
+      gap: 0.75rem;
+  }
+
+  .lightbox__btn {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      touch-action: manipulation;
+  }
+
+  .lightbox__btn.cancel {
+      background: #f0f0f5;
+      color: #1a1a1a;
+  }
+
+  .lightbox__btn.cancel:hover {
+      background: #e5e5ea;
+  }
+
+  .lightbox__btn.confirm {
+      background: #ff3b30;
+      color: #ffffff;
+  }
+
+  .lightbox__btn.confirm:hover {
+      background: #d62d23;
+  }
+
+  /* Botón de WhatsApp (verde para acción positiva) */
+  #whatsappLightbox .lightbox__btn.confirm {
+      background: #34c759;
+  }
+
+  #whatsappLightbox .lightbox__btn.confirm:hover {
+      background: #2fb350;
+  }
+
+  .lightbox__btn:active {
+      transform: scale(0.97);
+  }
+
+  /* === TOAST === */
+  .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #34c759;
+      color: #ffffff;
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .toast.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+  }
+
+  /* === RESPONSIVE === */
+  @media (min-width: 768px) {
+      .header__title {
+          font-size: 1.75rem;
+      }
+
+      .filters__row {
+          gap: 1rem;
+      }
+
+      .card {
+          padding: 1.5rem;
+      }
+
+      .card__details {
+          flex-direction: row;
+          justify-content: space-between;
+      }
+  }
